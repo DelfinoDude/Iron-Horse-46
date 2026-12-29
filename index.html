@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>IRON HORSE 46 — Farewell Dispatch</title>
+  <!-- Google Fonts: Western Display, Serif Ledger, Typewriter Stamp -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,700;1,400&family=Rye&family=Special+Elite&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            western: ['Rye', 'Georgia', 'serif'],
+            ledger: ['Bitter', 'Georgia', 'serif'],
+            stamp: ['Special Elite', 'Courier New', 'monospace'],
+          },
+          colors: {
+            walnut: '#24160e',
+            mahogany: '#190f09',
+            plank: '#2e1d13',
+            parchment: '#f4e9d3',
+            vellum: '#e8d8b7',
+            sepiaInk: '#2b1a10',
+            fadedInk: '#5c402d',
+            brass: '#c4933b',
+            brassLight: '#e3bb68',
+            brassDark: '#8b6320',
+            crimson: '#8c2d23',
+            crimsonDark: '#631d16',
+            sage: '#4e5f50',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Weathered walnut woodgrain backdrop */
+    .wood-bg {
+      background-color: #24160e;
+      background-image:
+        repeating-linear-gradient(
+          90deg,
+          rgba(0, 0, 0, 0.14) 0px,
+          rgba(0, 0, 0, 0.14) 1px,
+          transparent 1px,
+          transparent 18px
+        ),
+        repeating-linear-gradient(
+          0deg,
+          rgba(196, 147, 59, 0.03) 0px,
+          rgba(196, 147, 59, 0.03) 2px,
+          rgba(0, 0, 0, 0.12) 2px,
+          rgba(0, 0, 0, 0.12) 6px
+        ),
+        radial-gradient(circle at 50% 0%, #3a2417 0%, #190f09 85%);
+    }
+
+    /* Outer saloon desk backdrop on desktop */
+    .saloon-desk {
+      background-color: #140b06;
+      background-image:
+        radial-gradient(circle at 50% 25%, rgba(196, 147, 59, 0.08) 0%, transparent 60%),
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.015) 0px,
+          rgba(255, 255, 255, 0.015) 2px,
+          transparent 2px,
+          transparent 44px
+        );
+    }
+
+    /* Aged parchment card with subtle vignette */
+    .parchment-card {
+      background: linear-gradient(165deg, #f7eedc 0%, #f1e3c6 55%, #e5d2ab 100%);
+      color: #2b1a10;
+      border: 1.5px solid #b39260;
+      box-shadow:
+        inset 0 0 22px rgba(139, 99, 32, 0.18),
+        0 4px 12px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Brass wooden header plaque */
+    .brass-plaque {
+      background: linear-gradient(180deg, #3b2416 0%, #24150c 100%);
+      border: 2px solid #c4933b;
+      box-shadow:
+        inset 0 0 0 2px #190f09,
+        inset 0 0 0 3px rgba(196, 147, 59, 0.45),
+        0 6px 18px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Brass corner rivet dot */
+    .rivet {
+      width: 9px;
+      height: 9px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 35% 35%, #f0d08a 0%, #c4933b 55%, #6e4c14 100%);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
+    }
+
+    /* Rubber stamp badge on dispatch slips */
+    .rubber-stamp {
+      border: 1.5px solid #8c2d23;
+      color: #8c2d23;
+      font-family: 'Special Elite', 'Courier New', monospace;
+      letter-spacing: 0.08em;
+      transform: rotate(-3deg);
+      background: rgba(140, 45, 35, 0.06);
+    }
+
+    /* Official MTA BMT Broadway Line Yellow route medallions (N & Q) */
+    .brass-token {
+      background: #FCCC0A;
+      color: #140E0A;
+      border: 2px solid #140E0A;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    /* Distressed circular brandished R46 cowboy stamp */
+    .brand-stamp {
+      transform: rotate(8deg);
+      opacity: 0.92;
+      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.7));
+      mix-blend-mode: screen;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    .brand-stamp:hover {
+      transform: rotate(11deg) scale(1.04);
+      opacity: 1;
+    }
+
+    /* Woodgrain finish for field-mark tags (~10% lighter walnut plank) */
+    .wood-tag {
+      background:
+        radial-gradient(ellipse 38% 18% at 22% 48%, rgba(18, 9, 4, 0.45) 0%, transparent 70%),
+        radial-gradient(ellipse 30% 14% at 78% 56%, rgba(16, 8, 3, 0.36) 0%, transparent 72%),
+        repeating-linear-gradient(
+          92deg,
+          rgba(24, 12, 6, 0.38) 0px,
+          rgba(24, 12, 6, 0.38) 1.5px,
+          transparent 1.5px,
+          transparent 5px
+        ),
+        repeating-linear-gradient(
+          97deg,
+          rgba(136, 86, 45, 0.26) 0px,
+          rgba(136, 86, 45, 0.26) 3px,
+          rgba(34, 18, 9, 0.3) 3px,
+          rgba(34, 18, 9, 0.3) 11px
+        ),
+        linear-gradient(180deg, #5c3920 0%, #432716 55%, #2e190e 100%);
+      color: #FFFFFF;
+      border: 1.5px solid #26140b;
+      box-shadow:
+        inset 0 1px 0 rgba(227, 187, 104, 0.26),
+        inset 0 -1px 0 rgba(12, 6, 3, 0.72),
+        0 1px 3px rgba(0, 0, 0, 0.42);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.92);
+    }
+
+    .wood-tag-active {
+      background:
+        radial-gradient(ellipse 34% 18% at 72% 45%, rgba(24, 8, 5, 0.38) 0%, transparent 70%),
+        repeating-linear-gradient(
+          93deg,
+          rgba(28, 9, 6, 0.35) 0px,
+          rgba(28, 9, 6, 0.35) 2px,
+          transparent 2px,
+          transparent 7px
+        ),
+        linear-gradient(180deg, #7f2b21 0%, #5c1e17 58%, #42140f 100%);
+      color: #FFFFFF;
+      border: 1.5px solid #e3bb68;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 226, 168, 0.36),
+        0 2px 5px rgba(0, 0, 0, 0.52);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.92);
+    }
+
+    /* Title spur accents framing 46 */
+    .title-spur {
+      width: 16px;
+      height: 16px;
+      display: inline-block;
+      vertical-align: middle;
+      color: #e3bb68;
+      filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.9));
+    }
+
+    /* Primary Crimson Saloon CTA button */
+    .btn-crimson {
+      background: linear-gradient(180deg, #a6372b 0%, #8c2d23 65%, #691f18 100%);
+      border: 2px solid #e3bb68;
+      color: #f7eedc;
+      box-shadow:
+        0 6px 20px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(255, 232, 185, 0.35);
+    }
+    .btn-crimson:active {
+      transform: translateY(1px) scale(0.98);
+    }
+
+    /* Telegraph dashed tear line */
+    .tear-line {
+      border-top: 1.5px dashed rgba(92, 64, 45, 0.4);
+    }
+
+    /* Hide scrollbars on horizontal chips */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Modal slide-up animation */
+    @keyframes slideUp {
+      from { transform: translateY(100%); opacity: 0.4; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .animate-slide-up {
+      animation: slideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Toast slide-in */
+    @keyframes toastPop {
+      from { transform: translate(-50%, 14px); opacity: 0; }
+      to { transform: translate(-50%, 0); opacity: 1; }
+    }
+    .animate-toast {
+      animation: toastPop 0.22s ease-out forwards;
+    }
+
+    .safe-pb {
+      padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+    }
+  </style>
+</head>
+<body class="saloon-desk text-parchment font-ledger antialiased min-h-screen flex justify-center selection:bg-brass/40 selection:text-walnut">
+
+  <!-- Mobile-First App Shell -->
+  <div class="w-full max-w-[460px] min-h-screen wood-bg relative flex flex-col sm:border-x-2 sm:border-brass/40 shadow-[0_0_65px_rgba(0,0,0,0.9)] overflow-x-hidden">
+
+    <!-- ==================== HEADER PLAQUE ==================== -->
+    <header class="sticky top-0 z-30 px-3 pt-3 pb-2 bg-gradient-to-b from-[#190f09] via-[#190f09]/95 to-transparent">
+      <div class="brass-plaque rounded-xl px-4 py-3.5 relative">
+        <!-- Four Brass Corner Rivets -->
+        <span class="rivet absolute top-2 left-2"></span>
+        <span class="rivet absolute top-2 right-2"></span>
+        <span class="rivet absolute bottom-2 left-2"></span>
+        <span class="rivet absolute bottom-2 right-2"></span>
+
+        <div class="relative">
+          <h1 class="font-western text-[26px] sm:text-[28px] leading-[1.02] tracking-wide text-brassLight drop-shadow-[0_2px_2px_rgba(0,0,0,0.9)] mt-0.5 text-center flex flex-col items-center justify-center gap-0.5">
+            <span>IRON HORSE</span>
+            <span class="inline-flex items-center gap-1.5 text-[33px] sm:text-[36px] leading-none">
+              <!-- Sharp Spiky Left Spur -->
+              <svg class="title-spur -ml-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 4c-4.8 1.6-7.5 5.2-7.5 8s2.7 6.4 7.5 8" />
+                <path d="M10.5 12H5.5" />
+                <polygon points="5.5,7.8 6.7,10.7 9.8,10.1 7.4,12 9.8,13.9 6.7,13.3 5.5,16.2 4.3,13.3 1.2,13.9 3.6,12 1.2,10.1 4.3,10.7" fill="currentColor" stroke="none" />
+              </svg>
+              <span>46</span>
+              <!-- Sharp Spiky Right Spur -->
+              <svg class="title-spur -mr-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 4c4.8 1.6 7.5 5.2 7.5 8s-2.7 6.4-7.5 8" />
+                <path d="M13.5 12h5" />
+                <polygon points="18.5,7.8 19.7,10.7 22.8,10.1 20.4,12 22.8,13.9 19.7,13.3 18.5,16.2 17.3,13.3 14.2,13.9 16.6,12 14.2,10.1 17.3,10.7" fill="currentColor" stroke="none" />
+              </svg>
+            </span>
+          </h1>
+          <p class="font-stamp text-[11px] tracking-[0.22em] text-[#d4b886] uppercase mt-1 text-center">
+            EST. 1975
+          </p>
+        </div>
+
+        <!-- Brandished Stamp: R46 in Western Emblem Cowboy Hat (Bottom-Right Corner Beside & Slightly Below Title) -->
+        <div class="brand-stamp rotate-[8deg] absolute bottom-1.5 right-2.5 w-[57px] h-[57px] sm:w-[58px] sm:h-[58px] z-10 pointer-events-auto cursor-default" title="Branded R46 — Est. 1975">
+          <svg viewBox="0 0 100 100" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="Brandished ink stamp of R46 subway car wearing a cowboy hat">
+            <defs>
+              <filter id="brand-sear" x="-15%" y="-15%" width="130%" height="130%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.065 0.14" numOctaves="3" seed="17" result="noise" />
+                <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.4" xChannelSelector="R" yChannelSelector="G" result="warped" />
+                <feGaussianBlur in="warped" stdDeviation="0.45" result="softChar" />
+                <feMerge>
+                  <feMergeNode in="softChar" />
+                  <feMergeNode in="warped" />
+                </feMerge>
+              </filter>
+            </defs>
+            <g filter="url(#brand-sear)">
+              <path
+                d="M50,4 C64,3 76,9 85,18 C94,28 97,41 95,55 C93,69 87,81 76,89 C65,97 50,98 36,94 C22,90 11,81 6,68 C1,55 3,40 10,28 C17,16 31,7 45,5 Z"
+                fill="none"
+                stroke="#5c2b12"
+                stroke-width="4.2"
+                stroke-opacity="0.42"
+                stroke-linecap="round"
+              />
+              <path
+                d="M51,6.5 C63,6 75,11 83,20 C91,29 94,41 92.5,53.5 C91,66 85.5,78 75,86.5 C64.5,94.5 50,95.5 37,91.5 C24.5,87.5 14,78.5 9.5,66.5 C5,54.5 6.5,40.5 13,29.5 C19.5,18.5 32,10 46,7.2 Z"
+                fill="rgba(140,45,35,0.14)"
+                stroke="#c4933b"
+                stroke-width="2.6"
+                stroke-dasharray="28 3.5 11 2.2 38 4 16 2.5"
+                stroke-linecap="round"
+                opacity="0.9"
+              />
+              <path
+                d="M50,11.5 C61,11 71,15.5 78.5,23.5 C85.5,31.5 88.5,42 87,53 C85.5,63.5 80.5,73.5 71.5,80.5 C62.5,87.5 50,88.5 39,85 C28.5,81.5 19.5,73.5 15.5,63 C11.5,52.5 13,40.5 18.5,31 C24,21.5 34.5,14.5 46.5,12"
+                fill="none"
+                stroke="#8b6320"
+                stroke-width="1.25"
+                stroke-dasharray="9 5 22 6 6 4"
+                stroke-linecap="round"
+                opacity="0.72"
+              />
+            </g>
+            <!-- R46 Body -->
+            <rect x="26" y="45" width="48" height="34" rx="5" fill="#c4933b" fill-opacity="0.22" stroke="#e3bb68" stroke-width="2.2"/>
+            <line x1="28" y1="68" x2="72" y2="68" stroke="#e3bb68" stroke-width="1.4"/>
+            <line x1="28" y1="72" x2="72" y2="72" stroke="#e3bb68" stroke-width="1.2"/>
+            <rect x="31" y="50" width="14" height="13" rx="2" fill="#24160e" stroke="#e3bb68" stroke-width="1.5"/>
+            <rect x="55" y="50" width="14" height="13" rx="2" fill="#24160e" stroke="#e3bb68" stroke-width="1.5"/>
+            <rect x="46.5" y="48" width="7" height="27" rx="1" fill="none" stroke="#e3bb68" stroke-width="1.3"/>
+            <circle cx="33" cy="73.5" r="2.2" fill="#e3bb68"/>
+            <circle cx="67" cy="73.5" r="2.2" fill="#e3bb68"/>
+            <!-- Bold Flat-Vector Cowboy Hat -->
+            <path d="M31 44 L35 28 C37 24, 43 24, 46.5 29 C48.5 31, 51.5 31, 53.5 29 C57 24, 63 24, 65 28 L69 44 Z" fill="#c4933b" fill-opacity="0.35" stroke="#e3bb68" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M32 40 Q50 44 68 40" fill="none" stroke="#e3bb68" stroke-width="2"/>
+            <path d="M14 40 C22 49, 39 49, 50 47.5 C61 49, 78 49, 86 40 C81 36, 72 37.5, 68 42 C58 45, 42 45, 32 42 C28 37.5, 19 36, 14 40 Z" fill="#c4933b" fill-opacity="0.35" stroke="#e3bb68" stroke-width="2.2" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Brass / Parchment Saloon Navigation Tabs -->
+      <nav class="grid grid-cols-3 gap-2 mt-3 px-0.5" aria-label="Main Tabs">
+        <button data-tab="ledger" class="tab-btn py-2.5 px-3 rounded-lg font-stamp text-[14px] tracking-widest uppercase border transition flex items-center justify-center gap-1.5 bg-parchment text-sepiaInk border-brass font-bold shadow-md">
+          <span>Ledger</span>
+        </button>
+        <button data-tab="herd" class="tab-btn py-2.5 px-3 rounded-lg font-stamp text-[14px] tracking-widest uppercase border transition flex items-center justify-center gap-1.5 bg-[#2a1a11] text-[#d4b886] border-brass/40 hover:border-brass">
+          <span>Herd</span>
+        </button>
+        <button data-tab="tally" class="tab-btn py-2.5 px-3 rounded-lg font-stamp text-[14px] tracking-widest uppercase border transition flex items-center justify-center gap-1.5 bg-[#2a1a11] text-[#d4b886] border-brass/40 hover:border-brass">
+          <span>Tally</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- ==================== MAIN SCROLLABLE CONTENT ==================== -->
+    <main class="flex-1 px-3 pt-2 pb-28 overflow-y-auto">
+
+      <!-- TAB 1: LEDGER (FEED) -->
+      <section id="tab-ledger" class="space-y-3">
+        <!-- Search Input -->
+        <div class="relative">
+          <input
+            id="ledger-search"
+            type="text"
+            placeholder="Search car #, depot, or notes..."
+            class="w-full parchment-card rounded-lg pl-3.5 pr-9 py-2.5 font-stamp text-sm text-sepiaInk placeholder-fadedInk/70 focus:outline-none focus:ring-2 focus:ring-brass"
+          />
+          <button id="ledger-search-clear" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-fadedInk hover:text-sepiaInk p-1" aria-label="Clear search">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Route Filter Pills (N & Q only) -->
+        <div id="ledger-route-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5"></div>
+
+        <!-- Sightings Cards List -->
+        <div id="ledger-list" class="space-y-3"></div>
+
+        <!-- Empty State -->
+        <div id="ledger-empty" class="hidden parchment-card rounded-xl p-8 text-center">
+          <div class="font-western text-lg text-sepiaInk">No Dispatches Found</div>
+          <p class="font-stamp text-xs text-fadedInk mt-1.5">Tap Log Sighting below to record an R46 on the N or Q.</p>
+        </div>
+      </section>
+
+      <!-- TAB 2: HERD (FLEET) -->
+      <section id="tab-herd" class="hidden space-y-3">
+        <div class="parchment-card rounded-xl p-3.5">
+          <div class="flex items-center justify-between mb-1.5">
+            <label for="herd-lookup-input" class="font-western text-sm text-sepiaInk">Brand Lookup</label>
+            <span class="font-stamp text-[10px] text-fadedInk">RANGE: 5482–6258</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <input
+              id="herd-lookup-input"
+              type="text"
+              inputmode="numeric"
+              maxlength="4"
+              placeholder="Enter car # (e.g. 5482)"
+              class="flex-1 bg-white/70 border border-fadedInk/40 rounded-lg px-3 py-2 font-stamp text-sm text-sepiaInk placeholder-fadedInk/60 focus:outline-none focus:border-crimson"
+            />
+            <button id="herd-quick-log" class="px-3.5 py-2.5 rounded-lg bg-crimson text-parchment font-stamp text-xs uppercase tracking-wider border border-brass hover:bg-crimsonDark transition shrink-0">
+              Log It
+            </button>
+          </div>
+          <div id="herd-lookup-result" class="mt-2.5 text-xs font-stamp text-fadedInk">
+            Enter a 4-digit car number to check if it is already in your herd roster.
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between px-1 text-[11px] font-stamp text-[#d4b886]">
+          <span>SPOTTED CATTLE-TAG ROSTER</span>
+          <span id="herd-count-label">0 / 754 BUILT</span>
+        </div>
+
+        <div id="herd-grid" class="grid grid-cols-3 gap-2"></div>
+
+        <div id="herd-empty" class="hidden parchment-card rounded-xl p-8 text-center">
+          <div class="font-western text-lg text-sepiaInk">Empty Corral</div>
+          <p class="font-stamp text-xs text-fadedInk mt-1.5">Log your first R46 car number to start branding the herd.</p>
+        </div>
+      </section>
+
+      <!-- TAB 3: TALLY (STATS & VAULT) -->
+      <section id="tab-tally" class="hidden space-y-3">
+        <div class="parchment-card rounded-xl p-4">
+          <div class="flex items-center justify-between border-b border-fadedInk/30 pb-2 mb-3">
+            <h2 class="font-western text-base text-sepiaInk">Route Tally</h2>
+            <span class="font-stamp text-[10px] text-fadedInk">DISPATCH COUNT</span>
+          </div>
+          <div id="tally-routes" class="space-y-2.5"></div>
+        </div>
+
+        <div class="parchment-card rounded-xl p-4">
+          <div class="flex items-center justify-between border-b border-fadedInk/30 pb-2 mb-2.5">
+            <h2 class="font-western text-base text-sepiaInk">Top Depots</h2>
+            <span class="font-stamp text-[10px] text-fadedInk">MOST VISITED</span>
+          </div>
+          <div id="tally-stations" class="space-y-1.5"></div>
+        </div>
+
+        <div class="parchment-card rounded-xl p-4">
+          <div class="flex items-center justify-between border-b border-fadedInk/30 pb-2 mb-2.5">
+            <h2 class="font-western text-base text-sepiaInk">Field Marks</h2>
+            <span class="font-stamp text-[10px] text-fadedInk">TAG COUNTS</span>
+          </div>
+          <div id="tally-tags" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <div class="parchment-card rounded-xl p-4 space-y-3">
+          <div class="border-b border-fadedInk/30 pb-2">
+            <h2 class="font-western text-base text-sepiaInk">The Data Vault</h2>
+            <p class="font-stamp text-[10px] text-fadedInk mt-0.5">Saved locally on this device. Back up your ledger anytime.</p>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="btn-export" class="py-3 px-3.5 rounded-lg bg-[#2b1a10] text-parchment font-stamp text-[13px] uppercase tracking-wider border border-brass hover:bg-[#3d2517] transition">
+              Export JSON
+            </button>
+            <label for="input-import" class="cursor-pointer py-3 px-3.5 rounded-lg bg-vellum text-sepiaInk font-stamp text-[13px] uppercase tracking-wider border border-fadedInk/60 hover:bg-[#dfd0ae] transition text-center">
+              Import JSON
+              <input id="input-import" type="file" accept="application/json" class="hidden" />
+            </label>
+          </div>
+          <button id="btn-reset" class="w-full py-3 rounded-lg border-2 border-crimson/70 text-crimson font-stamp text-[13px] uppercase tracking-widest hover:bg-crimson/10 transition">
+            Burn & Reset Ledger
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ==================== DOCKED LOG SIGHTING BUTTON ==================== -->
+    <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[460px] z-30 px-4 pt-3 safe-pb bg-gradient-to-t from-[#190f09] via-[#190f09]/92 to-transparent pointer-events-none">
+      <button
+        id="btn-open-dispatch"
+        class="pointer-events-auto w-full btn-crimson py-4 px-6 rounded-xl flex items-center justify-center gap-2.5 font-western text-[17px] tracking-wider uppercase transition"
+      >
+        <svg class="w-5 h-5 text-brassLight" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"></path>
+        </svg>
+        <span>Log Sighting</span>
+      </button>
+    </div>
+
+    <!-- ==================== QUICK-LOG DRAWER / MODAL ==================== -->
+    <div id="dispatch-modal" class="hidden fixed inset-0 z-50 flex items-end justify-center bg-black/75 backdrop-blur-[2px]">
+      <div class="w-full max-w-[460px] max-h-[92vh] parchment-card rounded-t-2xl border-t-4 border-brass flex flex-col animate-slide-up overflow-hidden">
+        <div class="px-5 pt-3 pb-2.5 border-b border-fadedInk/35 flex items-center justify-between bg-[#e8d8b7]/80 shrink-0">
+          <div>
+            <div class="font-stamp text-[10px] tracking-[0.2em] text-crimson uppercase">Western Dispatch</div>
+            <h2 id="dispatch-title" class="font-western text-lg text-sepiaInk leading-tight">FILE A DISPATCH</h2>
+          </div>
+          <button id="btn-close-dispatch" class="p-1.5 rounded-lg border border-fadedInk/40 text-sepiaInk hover:bg-crimson hover:text-parchment hover:border-crimson transition" aria-label="Close">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+
+        <form id="dispatch-form" class="overflow-y-auto px-5 py-4 space-y-4">
+          <input type="hidden" id="edit-id" value="" />
+
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label for="input-cars" class="font-western text-xs text-sepiaInk uppercase tracking-wide">Car Number(s)</label>
+              <span class="font-stamp text-[10px] text-fadedInk">R46: 5482–6258</span>
+            </div>
+            <input
+              id="input-cars"
+              type="text"
+              required
+              placeholder="e.g. 5482, 5810"
+              class="w-full bg-white/80 border-2 border-fadedInk/45 rounded-lg px-3 py-2.5 font-stamp text-sm text-sepiaInk placeholder-fadedInk/50 focus:outline-none focus:border-crimson"
+            />
+            <p id="car-range-hint" class="font-stamp text-[10px] text-fadedInk mt-1">Separate multiple cars with commas for a full consist.</p>
+          </div>
+
+          <div>
+            <label class="block font-western text-xs text-sepiaInk uppercase tracking-wide mb-2">Line / Route Token</label>
+            <div id="route-picker" class="flex items-center gap-2.5 flex-wrap"></div>
+          </div>
+
+          <div>
+            <label class="block font-western text-xs text-sepiaInk uppercase tracking-wide mb-1.5">Direction</label>
+            <div id="direction-picker" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <div>
+            <label for="input-station" class="block font-western text-xs text-sepiaInk uppercase tracking-wide mb-1">Depot / Station</label>
+            <input
+              id="input-station"
+              type="text"
+              required
+              placeholder="e.g. Coney Island"
+              class="w-full bg-white/80 border-2 border-fadedInk/45 rounded-lg px-3 py-2.5 font-ledger text-sm text-sepiaInk placeholder-fadedInk/50 focus:outline-none focus:border-crimson"
+            />
+            <div id="station-chips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar mt-2 pb-0.5"></div>
+          </div>
+
+          <div>
+            <label for="input-datetime" class="block font-western text-xs text-sepiaInk uppercase tracking-wide mb-1">Date & Time</label>
+            <input
+              id="input-datetime"
+              type="datetime-local"
+              required
+              class="w-full bg-white/80 border-2 border-fadedInk/45 rounded-lg px-3 py-2.5 font-stamp text-sm text-sepiaInk focus:outline-none focus:border-crimson"
+            />
+          </div>
+
+          <div>
+            <label class="block font-western text-xs text-sepiaInk uppercase tracking-wide mb-2">Field Marks & Condition</label>
+            <div id="tag-picker" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <div>
+            <label for="input-notes" class="block font-western text-xs text-sepiaInk uppercase tracking-wide mb-1">Remarks / Dispatch Notes</label>
+            <textarea
+              id="input-notes"
+              rows="2"
+              placeholder="Roll sign, traction motor whine, orange seats..."
+              class="w-full bg-white/80 border-2 border-fadedInk/45 rounded-lg px-3 py-2 font-ledger text-sm text-sepiaInk placeholder-fadedInk/50 focus:outline-none focus:border-crimson resize-none"
+            ></textarea>
+          </div>
+
+          <div class="pt-1 pb-4">
+            <button type="submit" id="btn-save" class="w-full btn-crimson py-3.5 rounded-xl font-western text-[15px] uppercase tracking-widest transition">
+              Stamp & Save Dispatch
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ==================== CONFIRMATION DIALOG ==================== -->
+    <div id="confirm-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/80 px-4">
+      <div class="w-full max-w-[330px] parchment-card rounded-xl p-5 border-2 border-brass">
+        <h3 id="confirm-title" class="font-western text-base text-sepiaInk">Confirm Order</h3>
+        <p id="confirm-msg" class="font-ledger text-xs text-fadedInk mt-1.5 leading-relaxed">Are you sure?</p>
+        <div class="flex items-center gap-2 mt-4">
+          <button id="confirm-cancel" class="flex-1 py-2.5 rounded-lg bg-vellum border border-fadedInk/50 font-stamp text-xs text-sepiaInk uppercase">
+            Cancel
+          </button>
+          <button id="confirm-ok" class="flex-1 py-2.5 rounded-lg bg-crimson text-parchment font-stamp text-xs uppercase border border-crimsonDark">
+            Confirm
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TOAST ==================== -->
+    <div id="toast" class="hidden fixed top-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-lg bg-[#24160e] border-2 border-brass text-parchment font-stamp text-xs uppercase tracking-wider shadow-2xl animate-toast whitespace-nowrap">
+      <span id="toast-text">Dispatch filed</span>
+    </div>
+
+  </div>
+
+  <script>
+    // ==================== CONFIGURATION ====================
+    const STORAGE_KEY = 'iron_horse_46_ledger_v1';
+    const R46_MIN = 5482;
+    const R46_MAX = 6258;
+    const TOTAL_BUILT = 754;
+
+    const ROUTES = ['N', 'Q'];
+    const DIRECTIONS = ['Uptown', 'Downtown', 'Express', 'Local'];
+    const STATION_SUGGESTIONS = [
+      'Coney Island',
+      'Times Sq–42 St',
+      'Canal St',
+      'Atlantic Av',
+      '34 St–Herald Sq',
+      'Astoria–Ditmars',
+      'DeKalb Av'
+    ];
+    const FEATURE_TAGS = [
+      'Faux Woodgrain',
+      'Orange Buckets',
+      'Squeaky Brakes',
+      'Dim Lights',
+      'Clean Windows',
+      'Full Consist',
+      'Last Run?'
+    ];
+
+    const SEED_DATA = [
+      {
+        id: 'seed-1',
+        cars: ['5482', '5483', '5484', '5485'],
+        route: 'N',
+        direction: 'Express',
+        station: '34 St–Herald Sq',
+        timestamp: '2026-12-28T16:40',
+        tags: ['Faux Woodgrain', 'Orange Buckets', 'Full Consist'],
+        notes: 'Early-series set hauling north up Broadway with the classic amber glow.'
+      },
+      {
+        id: 'seed-2',
+        cars: ['5810', '5811'],
+        route: 'Q',
+        direction: 'Downtown',
+        station: 'Canal St',
+        timestamp: '2026-12-26T12:15',
+        tags: ['Clean Windows', 'Squeaky Brakes'],
+        notes: 'Loud brake squeal rolling onto the Broadway express track toward the bridge.'
+      },
+      {
+        id: 'seed-3',
+        cars: ['6254', '6255'],
+        route: 'N',
+        direction: 'Local',
+        station: 'Astoria–Ditmars',
+        timestamp: '2026-12-23T08:50',
+        tags: ['Dim Lights', 'Last Run?'],
+        notes: 'Quiet winter morning arrival up in Astoria. Could be one of the last times seeing 6254 out.'
+      }
+    ];
+
+    // ==================== APP STATE ====================
+    let sightings = [];
+    let activeTab = 'ledger';
+    let routeFilter = 'ALL';
+    let searchQuery = '';
+    let formRoute = 'N';
+    let formDirection = 'Downtown';
+    let formTags = new Set();
+    let confirmAction = null;
+
+    // ==================== HELPERS ====================
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function nowDateTimeLocal() {
+      const d = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    function formatStampDate(iso) {
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return iso;
+      return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }).toUpperCase()
+        + ' · ' + d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+    }
+
+    function parseCars(raw) {
+      return raw.split(/[\s,;]+/).map(s => s.trim()).filter(Boolean);
+    }
+
+    function loadLedger() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw === null) {
+          sightings = [...SEED_DATA];
+          saveLedger();
+        } else {
+          const parsed = JSON.parse(raw);
+          sightings = Array.isArray(parsed) ? parsed : [];
+        }
+      } catch {
+        sightings = [...SEED_DATA];
+      }
+    }
+
+    function saveLedger() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(sightings));
+      } catch {
+        showToast('Storage full — export backup!');
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toast-text').textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    function openConfirm(title, message, okText, cb) {
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-msg').textContent = message;
+      document.getElementById('confirm-ok').textContent = okText;
+      confirmAction = cb;
+      document.getElementById('confirm-modal').classList.remove('hidden');
+    }
+
+    function closeConfirm() {
+      document.getElementById('confirm-modal').classList.add('hidden');
+      confirmAction = null;
+    }
+
+    // ==================== RENDERERS ====================
+    function renderRouteFilters() {
+      const el = document.getElementById('ledger-route-filters');
+      let html = `
+        <button data-rf="ALL" class="px-4 py-2 rounded-full font-stamp text-[13px] uppercase border transition shrink-0 ${routeFilter === 'ALL' ? 'bg-brass text-walnut border-brassLight font-bold' : 'bg-[#2a1a11] text-[#d4b886] border-brass/40'}">
+          All Lines
+        </button>
+      `;
+      ROUTES.forEach(r => {
+        const active = routeFilter === r;
+        html += `
+          <button data-rf="${r}" class="w-10 h-10 rounded-full font-western text-base flex items-center justify-center shrink-0 transition ${active ? 'brass-token ring-2 ring-parchment scale-105' : 'bg-[#2a1a11] text-[#d4b886] border border-brass/45 hover:border-brass'}">
+            ${r}
+          </button>
+        `;
+      });
+      el.innerHTML = html;
+      el.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          routeFilter = btn.dataset.rf;
+          renderRouteFilters();
+          renderLedger();
+        });
+      });
+    }
+
+    function renderLedger() {
+      const list = document.getElementById('ledger-list');
+      const empty = document.getElementById('ledger-empty');
+      const q = searchQuery.trim().toLowerCase();
+
+      const filtered = [...sightings]
+        .sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp))
+        .filter(s => {
+          if (routeFilter !== 'ALL' && s.route !== routeFilter) return false;
+          if (!q) return true;
+          const hay = [
+            (s.cars || []).join(' '),
+            s.station,
+            s.route,
+            s.direction,
+            (s.tags || []).join(' '),
+            s.notes
+          ].join(' ').toLowerCase();
+          return hay.includes(q);
+        });
+
+      if (filtered.length === 0) {
+        list.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      list.innerHTML = filtered.map(s => {
+        const isLastRun = (s.tags || []).includes('Last Run?');
+        const stampLabel = isLastRun ? 'LAST RIDE' : 'SPOTTED';
+        const carsHTML = (s.cars || []).map(c =>
+          `<span class="font-stamp text-sm font-bold px-2 py-0.5 rounded bg-sepiaInk text-parchment border border-brass/60">#${escapeHTML(c)}</span>`
+        ).join('');
+        const tagsHTML = (s.tags || []).map(t =>
+          `<span class="wood-tag font-stamp text-[12px] font-semibold px-2.5 py-1 rounded">${escapeHTML(t)}</span>`
+        ).join('');
+
+        return `
+          <article class="parchment-card rounded-xl p-3.5 relative overflow-hidden">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div class="brass-token w-9 h-9 rounded-full flex items-center justify-center font-western text-base shrink-0">
+                  ${escapeHTML(s.route)}
+                </div>
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-1.5">${carsHTML}</div>
+                  <div class="font-stamp text-[10.5px] text-fadedInk mt-1 truncate">
+                    ${escapeHTML(s.direction)} · ${formatStampDate(s.timestamp)}
+                  </div>
+                </div>
+              </div>
+              <span class="rubber-stamp text-[10px] font-bold px-2 py-0.5 rounded shrink-0 mt-0.5">${stampLabel}</span>
+            </div>
+
+            <div class="tear-line mt-2.5 pt-2">
+              <div class="flex items-center justify-between gap-2">
+                <div class="font-ledger font-bold text-sm text-sepiaInk truncate">
+                  Depot: ${escapeHTML(s.station)}
+                </div>
+                <div class="flex items-center gap-1 shrink-0">
+                  <button data-edit="${s.id}" class="p-1.5 rounded border border-fadedInk/40 text-sepiaInk hover:bg-sepiaInk hover:text-parchment transition" aria-label="Edit dispatch" title="Edit dispatch">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"></path>
+                    </svg>
+                  </button>
+                  <button data-del="${s.id}" class="p-1.5 rounded border border-crimson/50 text-crimson hover:bg-crimson hover:text-parchment transition" aria-label="Delete dispatch" title="Delete dispatch">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              ${s.notes ? `<p class="font-ledger italic text-xs text-fadedInk mt-1.5 leading-relaxed">"${escapeHTML(s.notes)}"</p>` : ''}
+              ${tagsHTML ? `<div class="flex flex-wrap gap-1.5 mt-2">${tagsHTML}</div>` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      list.querySelectorAll('[data-edit]').forEach(btn => {
+        btn.addEventListener('click', () => openDispatchModal(btn.dataset.edit));
+      });
+      list.querySelectorAll('[data-del]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.del;
+          openConfirm('Strike Dispatch', 'Remove this R46 sighting permanently from the ledger?', 'Remove', () => {
+            sightings = sightings.filter(x => x.id !== id);
+            saveLedger();
+            renderAll();
+            showToast('Dispatch struck');
+          });
+        });
+      });
+    }
+
+    function getHerdMap() {
+      const map = new Map();
+      [...sightings]
+        .sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp))
+        .forEach(s => {
+          (s.cars || []).forEach(c => {
+            const cur = map.get(c) || { car: c, count: 0, lastRoute: s.route, lastStation: s.station };
+            cur.count += 1;
+            cur.lastRoute = s.route;
+            cur.lastStation = s.station;
+            map.set(c, cur);
+          });
+        });
+      return map;
+    }
+
+    function renderHerd() {
+      const map = getHerdMap();
+      const entries = Array.from(map.values()).sort((a, b) => Number(a.car) - Number(b.car));
+      document.getElementById('herd-count-label').textContent = `${entries.length} / ${TOTAL_BUILT} BUILT`;
+
+      const grid = document.getElementById('herd-grid');
+      const empty = document.getElementById('herd-empty');
+
+      if (entries.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+      } else {
+        empty.classList.add('hidden');
+        grid.innerHTML = entries.map(e => `
+          <div class="parchment-card rounded-lg p-2.5 text-center border-2 border-brass/70">
+            <div class="flex items-center justify-between text-[9px] font-stamp text-fadedInk mb-1">
+              <span>${escapeHTML(e.lastRoute)} LINE</span>
+              <span class="font-bold text-crimson">${e.count}×</span>
+            </div>
+            <div class="font-stamp text-lg font-bold text-sepiaInk leading-none">#${escapeHTML(e.car)}</div>
+            <div class="text-[9.5px] font-ledger text-fadedInk truncate mt-1">${escapeHTML(e.lastStation)}</div>
+          </div>
+        `).join('');
+      }
+      renderHerdLookup();
+    }
+
+    function renderHerdLookup() {
+      const val = document.getElementById('herd-lookup-input').value.trim();
+      const res = document.getElementById('herd-lookup-result');
+      if (!val) {
+        res.textContent = 'Enter a 4-digit car number to check if it is already in your herd roster.';
+        return;
+      }
+      const map = getHerdMap();
+      const hit = map.get(val);
+      if (hit) {
+        res.innerHTML = `<span class="text-crimson font-bold">SPOTTED ${hit.count}×!</span> Car #${escapeHTML(hit.car)} was last logged on the <strong>${escapeHTML(hit.lastRoute)}</strong> at ${escapeHTML(hit.lastStation)}.`;
+      } else {
+        const n = Number(val);
+        const validRange = n >= R46_MIN && n <= R46_MAX;
+        res.innerHTML = validRange
+          ? `Car #${escapeHTML(val)} is <strong>not spotted yet</strong>. Tap "Log It" to file the first dispatch!`
+          : `Car #${escapeHTML(val)} is outside the standard R46 range (${R46_MIN}–${R46_MAX}).`;
+      }
+    }
+
+    function renderTally() {
+      const rCounts = {};
+      ROUTES.forEach(r => rCounts[r] = 0);
+      sightings.forEach(s => { if (rCounts[s.route] !== undefined) rCounts[s.route]++; });
+      const maxR = Math.max(1, ...Object.values(rCounts));
+
+      document.getElementById('tally-routes').innerHTML = ROUTES.map(r => {
+        const c = rCounts[r];
+        const pct = Math.round((c / maxR) * 100);
+        return `
+          <div class="flex items-center gap-2.5">
+            <span class="brass-token w-8 h-8 rounded-full flex items-center justify-center font-western text-sm shrink-0">${r}</span>
+            <div class="flex-1 h-3 bg-vellum border border-fadedInk/40 rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-brassDark via-brass to-crimson transition-all duration-300" style="width:${pct}%"></div>
+            </div>
+            <span class="font-stamp text-xs font-bold text-sepiaInk w-6 text-right">${c}</span>
+          </div>
+        `;
+      }).join('');
+
+      const sCounts = {};
+      sightings.forEach(s => {
+        const st = (s.station || 'Unknown').trim();
+        sCounts[st] = (sCounts[st] || 0) + 1;
+      });
+      const topS = Object.entries(sCounts).sort((a, b) => b[1] - a[1]).slice(0, 5);
+      document.getElementById('tally-stations').innerHTML = topS.length
+        ? topS.map(([st, c], i) => `
+            <div class="flex items-center justify-between text-xs py-1 border-b border-fadedInk/20 last:border-0">
+              <span class="font-ledger text-sepiaInk"><span class="font-stamp text-fadedInk mr-2">${i + 1}.</span>${escapeHTML(st)}</span>
+              <span class="font-stamp font-bold text-crimson">${c}×</span>
+            </div>
+          `).join('')
+        : `<p class="font-stamp text-xs text-fadedInk">No depots recorded yet.</p>`;
+
+      const tCounts = {};
+      sightings.forEach(s => (s.tags || []).forEach(t => tCounts[t] = (tCounts[t] || 0) + 1));
+      const topT = Object.entries(tCounts).sort((a, b) => b[1] - a[1]);
+      document.getElementById('tally-tags').innerHTML = topT.length
+        ? topT.map(([t, c]) => `
+            <span class="wood-tag font-stamp text-[12px] font-semibold px-3 py-1.5 rounded inline-flex items-center gap-1.5">
+              <span>${escapeHTML(t)}</span>
+              <strong class="text-white">${c}</strong>
+            </span>
+          `).join('')
+        : `<p class="font-stamp text-xs text-fadedInk">No field marks tagged yet.</p>`;
+    }
+
+    function renderDispatchPickers() {
+      const rp = document.getElementById('route-picker');
+      rp.innerHTML = ROUTES.map(r => {
+        const active = formRoute === r;
+        return `
+          <button type="button" data-pr="${r}" class="brass-token w-11 h-11 rounded-full font-western text-lg flex items-center justify-center transition ${active ? 'ring-3 ring-crimson scale-110' : 'opacity-65 hover:opacity-100'}">
+            ${r}
+          </button>
+        `;
+      }).join('');
+      rp.querySelectorAll('button').forEach(b => {
+        b.addEventListener('click', () => {
+          formRoute = b.dataset.pr;
+          renderDispatchPickers();
+        });
+      });
+
+      const dp = document.getElementById('direction-picker');
+      dp.innerHTML = DIRECTIONS.map(d => {
+        const active = formDirection === d;
+        return `
+          <button type="button" data-pd="${d}" class="px-3 py-1.5 rounded font-stamp text-xs uppercase border transition ${active ? 'bg-sepiaInk text-parchment border-sepiaInk font-bold' : 'bg-white/70 text-sepiaInk border-fadedInk/40'}">
+            ${d}
+          </button>
+        `;
+      }).join('');
+      dp.querySelectorAll('button').forEach(b => {
+        b.addEventListener('click', () => {
+          formDirection = b.dataset.pd;
+          renderDispatchPickers();
+        });
+      });
+
+      const sc = document.getElementById('station-chips');
+      sc.innerHTML = STATION_SUGGESTIONS.map(st => `
+        <button type="button" data-st="${st}" class="px-2.5 py-1 rounded-full bg-vellum border border-fadedInk/40 font-stamp text-[10.5px] text-sepiaInk shrink-0 hover:bg-brass/30 transition">
+          ${st}
+        </button>
+      `).join('');
+      sc.querySelectorAll('button').forEach(b => {
+        b.addEventListener('click', () => {
+          document.getElementById('input-station').value = b.dataset.st;
+        });
+      });
+
+      const tp = document.getElementById('tag-picker');
+      tp.innerHTML = FEATURE_TAGS.map(t => {
+        const active = formTags.has(t);
+        return `
+          <button type="button" data-pt="${t}" class="px-3.5 py-2 rounded font-stamp text-[13px] transition ${active ? 'wood-tag-active font-bold' : 'wood-tag opacity-85 hover:opacity-100'}">
+            ${t}
+          </button>
+        `;
+      }).join('');
+      tp.querySelectorAll('button').forEach(b => {
+        b.addEventListener('click', () => {
+          const tag = b.dataset.pt;
+          if (formTags.has(tag)) formTags.delete(tag);
+          else formTags.add(tag);
+          renderDispatchPickers();
+        });
+      });
+    }
+
+    function renderAll() {
+      renderRouteFilters();
+      renderLedger();
+      renderHerd();
+      renderTally();
+    }
+
+    // ==================== NAVIGATION & MODAL ====================
+    function switchTab(tab) {
+      activeTab = tab;
+      ['ledger', 'herd', 'tally'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        btn.className = active
+          ? 'tab-btn py-2.5 px-3 rounded-lg font-stamp text-[14px] tracking-widest uppercase border transition flex items-center justify-center gap-1.5 bg-parchment text-sepiaInk border-brass font-bold shadow-md'
+          : 'tab-btn py-2.5 px-3 rounded-lg font-stamp text-[14px] tracking-widest uppercase border transition flex items-center justify-center gap-1.5 bg-[#2a1a11] text-[#d4b886] border-brass/40 hover:border-brass';
+      });
+      if (tab === 'herd') renderHerd();
+      if (tab === 'tally') renderTally();
+    }
+
+    function openDispatchModal(editId = null, prefillCar = '') {
+      const existing = editId ? sightings.find(x => x.id === editId) : null;
+      document.getElementById('dispatch-title').textContent = existing ? 'AMEND DISPATCH' : 'FILE A DISPATCH';
+      document.getElementById('btn-save').textContent = existing ? 'Update Dispatch' : 'Stamp & Save Dispatch';
+      document.getElementById('edit-id').value = existing ? existing.id : '';
+      document.getElementById('input-cars').value = existing ? (existing.cars || []).join(', ') : prefillCar;
+      document.getElementById('input-station').value = existing ? existing.station : '';
+      document.getElementById('input-notes').value = existing ? existing.notes : '';
+      document.getElementById('input-datetime').value = existing ? existing.timestamp : nowDateTimeLocal();
+      formRoute = existing && ROUTES.includes(existing.route) ? existing.route : 'N';
+      formDirection = existing ? existing.direction : 'Downtown';
+      formTags = new Set(existing ? existing.tags : []);
+      renderDispatchPickers();
+      updateCarHint();
+      document.getElementById('dispatch-modal').classList.remove('hidden');
+    }
+
+    function closeDispatchModal() {
+      document.getElementById('dispatch-modal').classList.add('hidden');
+    }
+
+    function updateCarHint() {
+      const raw = document.getElementById('input-cars').value;
+      const cars = parseCars(raw);
+      const hint = document.getElementById('car-range-hint');
+      if (cars.length === 0) {
+        hint.textContent = 'Separate multiple cars with commas for a full consist.';
+        hint.className = 'font-stamp text-[10px] text-fadedInk mt-1';
+        return;
+      }
+      const outside = cars.filter(c => {
+        const n = Number(c);
+        return isNaN(n) || n < R46_MIN || n > R46_MAX;
+      });
+      if (outside.length > 0) {
+        hint.textContent = `Heads up: ${outside.join(', ')} is outside the standard R46 range (${R46_MIN}–${R46_MAX}).`;
+        hint.className = 'font-stamp text-[10px] text-crimson font-bold mt-1';
+      } else {
+        hint.textContent = `Verified ${cars.length} R46 car${cars.length > 1 ? 's' : ''} in range (${R46_MIN}–${R46_MAX}).`;
+        hint.className = 'font-stamp text-[10px] text-sage font-bold mt-1';
+      }
+    }
+
+    // ==================== EVENTS ====================
+    function initEvents() {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      document.getElementById('btn-open-dispatch').addEventListener('click', () => openDispatchModal());
+      document.getElementById('btn-close-dispatch').addEventListener('click', closeDispatchModal);
+      document.getElementById('dispatch-modal').addEventListener('click', e => {
+        if (e.target.id === 'dispatch-modal') closeDispatchModal();
+      });
+
+      document.getElementById('input-cars').addEventListener('input', updateCarHint);
+
+      document.getElementById('ledger-search').addEventListener('input', e => {
+        searchQuery = e.target.value;
+        document.getElementById('ledger-search-clear').classList.toggle('hidden', !searchQuery);
+        renderLedger();
+      });
+      document.getElementById('ledger-search-clear').addEventListener('click', () => {
+        searchQuery = '';
+        document.getElementById('ledger-search').value = '';
+        document.getElementById('ledger-search-clear').classList.add('hidden');
+        renderLedger();
+      });
+
+      document.getElementById('herd-lookup-input').addEventListener('input', renderHerdLookup);
+      document.getElementById('herd-quick-log').addEventListener('click', () => {
+        const val = document.getElementById('herd-lookup-input').value.trim();
+        openDispatchModal(null, val);
+      });
+
+      document.getElementById('dispatch-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const cars = parseCars(document.getElementById('input-cars').value);
+        if (cars.length === 0) {
+          showToast('Enter at least one car #');
+          return;
+        }
+        const editId = document.getElementById('edit-id').value;
+        const entry = {
+          id: editId || `ih46-${Date.now()}`,
+          cars,
+          route: formRoute,
+          direction: formDirection,
+          station: document.getElementById('input-station').value.trim(),
+          timestamp: document.getElementById('input-datetime').value || nowDateTimeLocal(),
+          tags: Array.from(formTags),
+          notes: document.getElementById('input-notes').value.trim()
+        };
+        if (editId) {
+          const i = sightings.findIndex(x => x.id === editId);
+          if (i !== -1) sightings[i] = entry;
+          showToast('Dispatch amended');
+        } else {
+          sightings.unshift(entry);
+          showToast(`Stamped ${cars.length} car${cars.length > 1 ? 's' : ''} on ${formRoute}`);
+        }
+        saveLedger();
+        closeDispatchModal();
+        renderAll();
+      });
+
+      document.getElementById('confirm-cancel').addEventListener('click', closeConfirm);
+      document.getElementById('confirm-ok').addEventListener('click', () => {
+        if (confirmAction) confirmAction();
+        closeConfirm();
+      });
+
+      document.getElementById('btn-export').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(sightings, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `iron-horse-46-ledger-${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('Ledger exported');
+      });
+
+      document.getElementById('input-import').addEventListener('change', e => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            if (!Array.isArray(parsed)) throw new Error('Invalid');
+            sightings = parsed;
+            saveLedger();
+            renderAll();
+            showToast(`Imported ${parsed.length} dispatches`);
+          } catch {
+            showToast('Invalid JSON ledger file');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      document.getElementById('btn-reset').addEventListener('click', () => {
+        openConfirm('Burn & Reset Ledger', 'This will erase every sighting in your local ledger. Export a JSON backup first if you want to keep it.', 'Reset All', () => {
+          sightings = [];
+          saveLedger();
+          renderAll();
+          showToast('Ledger wiped clean');
+        });
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadLedger();
+      initEvents();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
